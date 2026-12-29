@@ -1,0 +1,57 @@
+name: Release
+
+# Build the native plugin on GitHub's macOS runner and publish a Release with
+# the packaged plugin.zip + plugin.json as assets.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Read plugin metadata
+        id: meta
+        run: |
+          ID=$(jq -r .id plugin.json)
+          VER=$(jq -r .version plugin.json)
+          ENTRY=$(jq -r .entry plugin.json)
+          echo "id=$ID"       >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "entry=$ENTRY" >> "$GITHUB_OUTPUT"
+
+      - name: Build universal dylib
+        run: |
+          set -euo pipefail
+          OUT="out/${{ steps.meta.outputs.id }}"
+          mkdir -p "$OUT"
+          cc -dynamiclib -O2 -Wall -arch arm64 -arch x86_64 \
+            -framework CoreGraphics -framework CoreFoundation \
+            -o "$OUT/${{ steps.meta.outputs.entry }}.dylib" src/voicekey_mac.c -Isrc
+          codesign --force --sign - "$OUT/${{ steps.meta.outputs.entry }}.dylib"
+          cp plugin.json panel.html README.md LICENSE "$OUT/"
+
+      - name: Package plugin.zip
+        run: |
+          set -euo pipefail
+          OUT="out/${{ steps.meta.outputs.id }}"
+          ( cd "$OUT" && zip -9 -r ../plugin.zip . )
+          unzip -l out/plugin.zip | tee /dev/stderr | grep -q " plugin.json$"
+
+      - name: Create / update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: VoiceKey Mac ${{ steps.meta.outputs.version }}
+          files: |
+            out/plugin.zip
+            plugin.json
+          fail_on_unmatched_files: true
