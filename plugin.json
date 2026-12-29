@@ -158,9 +158,9 @@
     "zh": "检测到手机音频时在 HID 层自动触发语音输入按键（默认右 Option，适配豆包输入法免按模式），静音后自动结束，免提完成语音输入。",
     "en": "Automatically triggers the voice-typing hotkey (default Right Option, for Doubao IME hands-free mode) at the HID layer when phone audio is detected, and ends it after silence."
   },
-  "homepage": "https://github.com/qqqleonardo/MicYou-VoiceKey-mac",
-  "repository": "https://github.com/qqqleonardo/MicYou-VoiceKey-mac",
-  "updateUrl": "https://github.com/qqqleonardo/MicYou-VoiceKey-mac/releases/latest/download/plugin.json",
-  "downloadUrl": "https://github.com/qqqleonardo/MicYou-VoiceKey-mac/releases/latest/download/plugin.zip",
-  "readmeUrl": "https://raw.githubusercontent.com/qqqleonardo/MicYou-VoiceKey-mac/main/README.md"
+  "homepage": "https://github.com/qqqleonardo/MicYou-VoiceKey-macac",
+  "repository": "https://github.com/qqqleonardo/MicYou-VoiceKey-macac",
+  "updateUrl": "https://github.com/qqqleonardo/MicYou-VoiceKey-macac/releases/latest/download/plugin.json",
+  "downloadUrl": "https://github.com/qqqleonardo/MicYou-VoiceKey-macac/releases/latest/download/plugin.zip",
+  "readmeUrl": "https://raw.githubusercontent.com/qqqleonardo/MicYou-VoiceKey-macac/main/README.md"
 }
