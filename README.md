@@ -27,7 +27,7 @@ MicYou 把手机变成 Mac 的麦克风后，想用豆包输入法的语音输�
 在 MicYou 的插件市场里搜索 **VoiceKey Mac** 安装。
 
 ### 方式二：手动导入
-1. 下载本仓库 [Releases](https://github.com/qqqleonardo/MicYou-VoiceKey-macac/releases) 里最新的 `plugin.zip`。
+1. 下载本仓库 [Releases](https://github.com/qqqleonardo/MicYou-VoiceKey-mac/releases) 里最新的 `plugin.zip`。
 2. 用 MicYou 的「从文件安装插件」导入。
 
 > **⚠️ 安装/启用后必须重启 MicYou。**
