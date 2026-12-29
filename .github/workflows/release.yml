@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           OUT="out/${{ steps.meta.outputs.id }}"
           ( cd "$OUT" && zip -9 -r ../plugin.zip . )
-          unzip -l out/plugin.zip | tee /dev/stderr | grep -q " plugin.json$"
+          unzip -l out/plugin.zip | tee /dev/stderr | grep " plugin.json$" > /dev/null
 
       - name: Create / update Release
         uses: softprops/action-gh-release@v2
